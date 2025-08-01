@@ -107,7 +107,7 @@ services:
       POSTGRES_PASSWORD: ${MAYAN_DATABASE_PASSWORD:-mayandbpass}
       POSTGRES_USER: ${MAYAN_DATABASE_USER:-mayan}
     healthcheck:
-      test: ["CMD", "pg_isready", "--username", "${MAYAN_DATABASE_USER:-mayan}"]
+      test: ["CMD", "pg_isready", "--username", "${MAYAN_DATABASE_USER:-mayan}", "--dbname", "${MAYAN_DATABASE_NAME:-mayan}"]
       interval: 10s
       timeout: 5s
       retries: 5
