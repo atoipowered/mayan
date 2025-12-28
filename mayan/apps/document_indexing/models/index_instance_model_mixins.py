@@ -14,7 +14,7 @@ logger = logging.getLogger(name=__name__)
 
 
 class IndexInstanceBusinessLogicMixin:
-    def _delete_empty_nodes(self):
+    def delete_empty_nodes(self):
         self.index_instance_root_node.get_children().filter(
             children=None, documents=None
         ).delete()
@@ -107,7 +107,7 @@ class IndexInstanceBusinessLogicMixin:
                             index_instance_node_parent=self.index_instance_root_node
                         )
 
-                        self._delete_empty_nodes()
+                        self.delete_empty_nodes()
                     finally:
                         lock_document.release()
                 finally:
@@ -133,7 +133,7 @@ class IndexInstanceBusinessLogicMixin:
                 else:
                     try:
                         self.document_nodes_delete(document=document)
-                        self._delete_empty_nodes()
+                        self.delete_empty_nodes()
                     finally:
                         lock_document.release()
                 finally:
